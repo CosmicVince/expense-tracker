@@ -8,7 +8,7 @@ This is a personal expense tracking application designed to help users record, c
 
 V1 — Command-Line Interface (CLI)
 
-## Planned Features
+## V1 Features
 
 - Add and record personal expenses.
 - Select from predefined expense categories.
@@ -16,6 +16,16 @@ V1 — Command-Line Interface (CLI)
 - Calculate total spending.
 - Validate user inputs.
 - Store expenses temporarily during runtime.
+
+## How to Run
+
+With Python 3.12 installed, open a terminal in the project folder and run:
+
+```bash
+python main.py
+```
+
+Expenses are stored in memory and cleared when the app exits.
 
 ## Technologies Used
 
@@ -28,7 +38,7 @@ V1 — Command-Line Interface (CLI)
 
 | Version | Description | Status |
 |---|---|---|
-| V1 | Python command-line application | In Progress |
+| V1 | Python command-line application | Complete |
 | V2 | SQLite database integration | Planned |
 | V3 | Flask backend and REST API | Planned |
 | V4 | Web-based user interface | Planned |
