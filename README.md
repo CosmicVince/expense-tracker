@@ -41,7 +41,7 @@ On first launch, the app creates `expenses.db` in the project folder. Keep this 
 |---|---|---|
 | V1 | Python command-line application | Complete |
 | V2 | SQLite database integration | Complete |
-| V3 | Flask backend and REST API | Planned |
+| V3 | Flask backend and REST API | In Progress |
 | V4 | Web-based user interface | Planned |
 | V5 | Dashboard and spending analytics | Planned |
 | V6 | Expanded automated testing and Docker integration | Planned |
