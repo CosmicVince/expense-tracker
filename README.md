@@ -6,16 +6,16 @@ This is a personal expense tracking application designed to help users record, c
 
 ## Current Version
 
-V1 — Command-Line Interface (CLI)
+V2 — Command-Line Interface (CLI) with SQLite
 
-## V1 Features
+## Features
 
 - Add and record personal expenses.
 - Select from predefined expense categories.
 - View recorded expenses.
 - Calculate total spending.
 - Validate user inputs.
-- Store expenses temporarily during runtime.
+- Save expenses in SQLite so they remain available even after restarting the app.
 
 ## How to Run
 
@@ -25,11 +25,12 @@ With Python 3.12 installed, open a terminal in the project folder and run:
 python main.py
 ```
 
-Expenses are stored in memory and cleared when the app exits.
+On first launch, the app creates `expenses.db` in the project folder. Keep this file local because it contains your expense data.
 
 ## Technologies Used
 
 - Python 3.12
+- SQLite
 - Python Virtual Environment (venv)
 - Git
 - Visual Studio Code
@@ -39,7 +40,7 @@ Expenses are stored in memory and cleared when the app exits.
 | Version | Description | Status |
 |---|---|---|
 | V1 | Python command-line application | Complete |
-| V2 | SQLite database integration | Planned |
+| V2 | SQLite database integration | Complete |
 | V3 | Flask backend and REST API | Planned |
 | V4 | Web-based user interface | Planned |
 | V5 | Dashboard and spending analytics | Planned |

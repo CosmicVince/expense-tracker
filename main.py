@@ -1,6 +1,7 @@
 from enum import Enum
 from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from database import get_expenses, get_total_cents, init_db, insert_expense
 
 class CommandResult(Enum):
     SUCCESS = 1
@@ -20,7 +21,6 @@ CATEGORIES = (
 
 class App:
     def __init__(self):
-        self.expenses = []
 
         self.commands = {
             "1": self.add_expense,
@@ -30,7 +30,6 @@ class App:
         }
 
     def run(self):
-
         while True:
 
             choice = input("""
@@ -56,8 +55,6 @@ Enter your choice (type the number): """)
 
 
     def run_command(self, choice):
-        
-
         if choice not in self.commands:
             return CommandResult.ERROR
 
@@ -65,7 +62,6 @@ Enter your choice (type the number): """)
             return self.commands[choice]()
 
     def add_expense(self):
-
         questions = [
             (
                 "Categories",
@@ -123,6 +119,10 @@ Enter your choice (type the number): """)
                         print("The amount rounds to zero. Enter a larger amount.")
                         continue
 
+                    if rounded_amount > Decimal("92233720368547758.07"):
+                        print("Amount is too large to save. Enter a smaller amount.")
+                        continue
+                    
                     answer = rounded_amount
 
                 elif title == "Date":
@@ -159,40 +159,40 @@ Enter your choice (type the number): """)
 
         category, description, amount, expense_date = answers
 
-        self.expenses.append(
-            {
-                "category": category,
-                "description": description,
-                "amount": amount,
-                "date": expense_date
-            }
+        insert_expense(
+            expense_date=expense_date.isoformat(),
+            category=category,
+            amount_cents=int(amount * 100),
+            description=description,
         )
+
+
         print("Expense added.")
 
         return CommandResult.SUCCESS
 
     def view_expenses(self):
-        if self.expenses == []:
+        expenses = get_expenses()
+        if not expenses:
             print("No expenses recorded yet.")
+            return CommandResult.SUCCESS
 
-        else:
-            for expense in self.expenses:
-                print(
-                    f"| {expense['date']} "
-                    f"| {expense['category']:^14} "
-                    f"| {expense['amount']:>10.2f} "
-                    f"| {expense['description']}"
-                )
-        
+        for expense_date, category, amount_cents, description in expenses:
+            amount = Decimal(amount_cents) / 100
+            print(
+                f"| {expense_date} "
+                f"| {category:^14} "
+                f"| {amount:>10.2f} "
+                f"| {description}"
+            )
+
         return CommandResult.SUCCESS
 
     def view_total_spending(self):
-        total_amount = Decimal("0.00")
-        for expense in self.expenses:
-            total_amount += expense["amount"]
+        total_amount = Decimal(get_total_cents()) / 100
 
         print(f"Total spending: ₱{total_amount:.2f}")
-        
+
         return CommandResult.SUCCESS
 
 
@@ -203,5 +203,6 @@ Enter your choice (type the number): """)
 
 
 if __name__ == "__main__":
+    init_db()
     app = App()
     app.run()
